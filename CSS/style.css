@@ -275,9 +275,9 @@ header nav .nav-btn a:hover {
 
 .toolkit-section .features-container{
     width: 100%;
-    margin-top: 35px;
+    margin-top: 55px;
     display: flex;
-    gap: 25px;
+    gap: 20px;
 }
 
 .toolkit-section .features-container div{
@@ -288,6 +288,28 @@ header nav .nav-btn a:hover {
     display: grid;
     grid-template-columns: 0.3fr 1fr;
     gap: 8px;
+    transition: all 0.5s ease;
+}
+
+.toolkit-section .features-container div:hover{
+    scale: 1.05;
+}
+
+.toolkit-section .features-container div .img-container{
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.toolkit-section .features-container div .img-container a{
+    height: 60px;
+    width: 60px;
+    font-size: 2.3rem;
+    background-color: #000000;
+    border-radius: 50%;
+    line-height: 60px;
+    text-align: center;
+    color: #FF47FF;
 }
 
 .toolkit-section .features-container div .text-container{
@@ -297,12 +319,89 @@ header nav .nav-btn a:hover {
 }
 
 .toolkit-section .features-container div .text-container h4{
-    font-size: 2.2rem;
+    font-size: 1.8rem;
     font-weight: 450;
 }
 
 .toolkit-section .features-container div .text-container p{
-    font-size: 1.5rem;
+    font-size: 1.35rem;
     font-weight: 400;
     color: #4D4D4D;
+}
+
+/* Features Section */
+.features-section{
+    width: 100%;
+    padding: 65px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.features-section h2{
+    font-size: 3.5rem;
+    color: #FFFFFF;
+}
+
+.features-section p{
+    font-size: 1.65rem;
+    color: #FFFFFF;
+    margin-top: -18px;
+}
+
+.features-section .features-wrap{
+    margin-top: 10px;
+    width: 100%;
+    padding: 15px 10px;
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.features-section .features-wrap .features-item{
+    width: 100%;
+    padding: 10px 15px;
+    display: grid;
+    grid-template-columns: 0.3fr 1fr;
+    gap: 10px;
+    transition: all 0.5s ease;
+}
+
+.features-section .features-wrap .features-item:hover{
+    transform: scale(1.05);
+}
+
+
+.features-section .features-wrap .features-item .text-container{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 5px 3px;
+    gap: 22px;
+}
+
+.features-section .features-wrap .features-item .text-container h4{
+    font-size: 2rem;
+    color: #FFFFFF;
+    font-weight: 450;
+}
+
+.features-section .features-wrap .features-item .text-container p{
+    font-size: 1.45rem;
+    color: #ffffffaf;
+    font-weight: 300;
+}
+
+.features-section .features-wrap .features-item .img-container a{
+    height: 70px;
+    width: 70px;
+    line-height: 70px;
+    text-align: center;
+    font-size: 2.5rem;
+    background-color: #2A172A;
+    color: #E636E6;
+    border-radius: 18px;
 }
