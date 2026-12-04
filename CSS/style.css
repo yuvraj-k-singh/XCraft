@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
-*{
+* {
     padding: 0;
     margin: 0;
     box-sizing: border-box;
@@ -8,20 +8,27 @@
     font-family: "Poppins", sans-serif;
 }
 
-html{
+html {
     font-size: 10px;
 }
 
-body{
+body {
     min-height: 100vh;
+    overflow-x: hidden;
     background: 
         radial-gradient(circle at 50% 95%, rgba(110, 45, 145, 0.28) 0%, transparent 55%), 
         linear-gradient(180deg, #131215 0%, #151318 55%, #261830 100%);
     background-attachment: fixed;
 }
 
-/* Header */
-header{
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ==================== HEADER ==================== */
+header {
     width: 100%;
     background-color: rgba(19, 18, 21, 0.85);
     backdrop-filter: blur(12px);
@@ -31,22 +38,23 @@ header{
     z-index: 1000; 
 }
 
-header nav{
+header nav {
     width: 100%;
     padding: 15px 5%;
     display: flex;
     align-items: center;
     gap: 35px;
+    position: relative;
 }
 
-header nav .logo{
+header nav .logo {
     margin-right: auto;
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
-header nav .logo a{
+header nav .logo a {
     color: #FF47FF;
     font-size: 2.8rem;
     font-weight: 600;
@@ -85,6 +93,8 @@ header nav .nav-btn a {
     font-weight: 600;
     border-radius: 25px;
     cursor: pointer;
+    display: inline-block;
+    white-space: nowrap;
     transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
@@ -94,8 +104,18 @@ header nav .nav-btn a:hover {
     transform: translateY(-1px);
 }
 
-/* Home section */
-.home-section{
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 2.6rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* ==================== HOME SECTION ==================== */
+.home-section {
     min-height: calc(100vh - 72px);
     width: 100%;
     padding: 65px 8%;
@@ -105,7 +125,7 @@ header nav .nav-btn a:hover {
     gap: 40px;
 }
 
-.home-section .text-container{
+.home-section .text-container {
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -113,145 +133,76 @@ header nav .nav-btn a:hover {
     gap: 15px;
 }
 
-.home-section .text-container h1{
-    font-size: 5rem;
+.home-section .text-container h1 {
+    font-size: clamp(3.2rem, 4.5vw, 5rem);
     line-height: 1.15;
     color: #FFFFFF;
 }
 
-.home-section .text-container p{
-    font-size: 1.65rem;
+.home-section .text-container p {
+    font-size: clamp(1.45rem, 1.5vw, 1.65rem);
     line-height: 1.6;
     color: #B3B3B3;
 }
 
-.textbtn-wrap{
+.textbtn-wrap {
     width: 100%;
     display: flex;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 16px;
     margin-top: 25px;
 }
 
-.textbtn-wrap a{
+.textbtn-wrap a {
     text-decoration: none;
-    padding: 10px 24px;
+    padding: 12px 24px;
     border-radius: 25px;
     border: 2px solid #E636E6;
     font-size: 1.5rem;
     font-weight: 500;
     letter-spacing: 0.6px;
     color: #E636E6;
-    transition: all 0.2s ease;
+    text-align: center;
+    transition: all 0.25s ease;
 }
 
-.textbtn-wrap a:first-child{
+.textbtn-wrap a:first-child {
     background-color: #E636E6;
-    color: #ffffffbc;
+    color: #ffffff;
     font-weight: 600;
-    transition: all 0.5s;
 }
 
-.textbtn-wrap a:first-child:hover{
-    scale: 1.1;
+.textbtn-wrap a:first-child:hover {
+    transform: scale(1.05);
 }
 
-.textbtn-wrap a:hover{
+.textbtn-wrap a:hover {
     background-color: #FF47FF;
     border-color: #FF47FF;
-    color:  #ffffffbc;;
+    color: #ffffff;
 }
 
-.img-container{
+.home-section .img-container {
     width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.img-container img{
+.home-section .img-container img {
     width: 100%;
     height: auto;
     border-radius: 16px;
     object-fit: cover;
-    transition: all 0.5s;
+    transition: transform 0.5s ease;
 }
 
-.img-container img:hover{
-    scale: 1.1;
+.home-section .img-container img:hover {
+    transform: scale(1.03);
 }
 
-
-/* How to section */
-.how-section{
-    min-height: 100vh;
-    width: 100%;
-    padding: 65px 8%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 25px;
-}
-
-.how-section h2{
-    font-size: 4.5rem;
-    color: #FFFFFF;
-}
-
-.how-section .how-container{
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 18px;
-}
-
-.how-section .how-container .how-item{
-    width: 100%;
-    border-radius: 12px;
-    background-color: #FFFFFF;
-    padding: 20px 15px;
-    transition: all 0.5s ease;
-    cursor: pointer;
-}
-
-.how-section .how-container .how-item.active{
-    background-color: #ECE4F3;
-}
-
-.how-section .how-container .how-item .question{
-    width: 100%;
-    padding: 5px;
-    display: flex;
-    align-items: center;
-    font-size: 2rem;
-    gap: 45px;
-}
-
-.how-section .how-container .how-item .answer{
-    padding: 0px 112px;
-    width: 100%;
-    font-size: 1.5rem;
-    max-height: 0px;
-    overflow: hidden;
-    transition: all 0.3s ease;
-}
-
-.how-section .how-container .how-item .answer.active{
-    max-height: 300px;
-}
-
-.dropdown{
-    transition: all 0.6s;
-}
-
-.dropdown.active{
-    transform: rotate(-180deg);
-}
-
-/* Toolkit-section */
-.toolkit-section{
+/* ==================== TOOLKIT SECTION ==================== */
+.toolkit-section {
     width: 100%;
     padding: 65px 8%;
     display: flex;
@@ -261,152 +212,278 @@ header nav .nav-btn a:hover {
     align-items: center;
 }
 
-.toolkit-section h2{
-    font-size: 4.5rem;
+.toolkit-section h2 {
+    font-size: clamp(2.6rem, 3.8vw, 4.5rem);
     color: #FFFFFF;
+    text-align: center;
+    line-height: 1.2;
 }
 
-.toolkit-section .img-container{
+.toolkit-section > .img-container {
     width: 100%;
-    padding: 10px 5px;
-    display: flex;
+    padding: 10px 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
     gap: 15px;
 }
 
-.toolkit-section .features-container{
+.toolkit-section > .img-container img {
     width: 100%;
-    margin-top: 55px;
-    display: flex;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.toolkit-section > .img-container img:hover {
+    transform: scale(1.05);
+}
+
+.toolkit-section .features-container {
+    width: 100%;
+    margin-top: 35px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
 
-.toolkit-section .features-container div{
+.toolkit-section .features-container > div {
     width: 100%;
-    padding: 10px 5px;
+    padding: 20px 18px;
     border-radius: 25px;
     background-color: #FFFFFF;
     display: grid;
-    grid-template-columns: 0.3fr 1fr;
-    gap: 8px;
-    transition: all 0.5s ease;
+    grid-template-columns: 60px 1fr;
+    align-items: start;
+    gap: 14px;
+    transition: transform 0.3s ease;
 }
 
-.toolkit-section .features-container div:hover{
-    scale: 1.05;
+.toolkit-section .features-container > div:hover {
+    transform: translateY(-5px);
 }
 
-.toolkit-section .features-container div .img-container{
+.toolkit-section .features-container div .img-container {
     display: flex;
     justify-content: center;
     align-items: flex-start;
 }
 
-.toolkit-section .features-container div .img-container a{
-    height: 60px;
-    width: 60px;
-    font-size: 2.3rem;
+.toolkit-section .features-container div .img-container a {
+    height: 56px;
+    width: 56px;
+    font-size: 2.2rem;
     background-color: #000000;
     border-radius: 50%;
-    line-height: 60px;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
     color: #FF47FF;
 }
 
-.toolkit-section .features-container div .text-container{
+.toolkit-section .features-container div .text-container {
     width: 100%;
     display: flex;
     flex-direction: column;
+    gap: 6px;
 }
 
-.toolkit-section .features-container div .text-container h4{
-    font-size: 1.8rem;
-    font-weight: 450;
+.toolkit-section .features-container div .text-container h4 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #131215;
+    line-height: 1.3;
 }
 
-.toolkit-section .features-container div .text-container p{
+.toolkit-section .features-container div .text-container p {
     font-size: 1.35rem;
     font-weight: 400;
+    line-height: 1.5;
     color: #4D4D4D;
 }
 
-/* Features Section */
-.features-section{
+/* ==================== FEATURES SECTION ==================== */
+.features-section {
     width: 100%;
     padding: 65px 8%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 25px;
+    gap: 20px;
 }
 
-.features-section h2{
-    font-size: 3.5rem;
+.features-section h2 {
+    font-size: clamp(2.5rem, 3.2vw, 3.5rem);
     color: #FFFFFF;
+    text-align: center;
 }
 
-.features-section p{
-    font-size: 1.65rem;
-    color: #FFFFFF;
-    margin-top: -18px;
+.features-section > p {
+    font-size: 1.6rem;
+    color: #D1D5DB;
+    text-align: center;
+    max-width: 700px;
+    margin-top: -10px;
 }
 
-.features-section .features-wrap{
-    margin-top: 10px;
+.features-section .features-wrap {
+    margin-top: 20px;
     width: 100%;
-    padding: 15px 10px;
+    padding: 15px 0;
     display: grid;
-    grid-template-rows: repeat(3, 1fr);
     grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+    gap: 24px;
 }
 
-.features-section .features-wrap .features-item{
+.features-section .features-wrap .features-item {
     width: 100%;
-    padding: 10px 15px;
+    padding: 14px;
     display: grid;
-    grid-template-columns: 0.3fr 1fr;
-    gap: 10px;
-    transition: all 0.5s ease;
+    grid-template-columns: 70px 1fr;
+    align-items: start;
+    gap: 16px;
+    border-radius: 16px;
+    transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
-.features-section .features-wrap .features-item:hover{
-    transform: scale(1.05);
+.features-section .features-wrap .features-item:hover {
+    transform: translateY(-4px);
+    background-color: rgba(255, 255, 255, 0.03);
 }
 
-
-.features-section .features-wrap .features-item .text-container{
+.features-section .features-wrap .features-item .text-container {
     width: 100%;
     display: flex;
     flex-direction: column;
-    padding: 5px 3px;
-    gap: 22px;
+    gap: 8px;
 }
 
-.features-section .features-wrap .features-item .text-container h4{
-    font-size: 2rem;
+.features-section .features-wrap .features-item .text-container h4 {
+    font-size: 1.9rem;
     color: #FFFFFF;
-    font-weight: 450;
+    font-weight: 500;
 }
 
-.features-section .features-wrap .features-item .text-container p{
+.features-section .features-wrap .features-item .text-container p {
     font-size: 1.45rem;
-    color: #ffffffaf;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.72);
     font-weight: 300;
 }
 
-.features-section .features-wrap .features-item .img-container a{
-    height: 70px;
-    width: 70px;
-    line-height: 70px;
-    text-align: center;
-    font-size: 2.5rem;
+.features-section .features-wrap .features-item .img-container a {
+    height: 66px;
+    width: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 2.4rem;
     background-color: #2A172A;
     color: #E636E6;
     border-radius: 18px;
 }
 
-/* NewsLetter section */
+/* ==================== HOW TO SECTION ==================== */
+.how-section {
+    width: 100%;
+    padding: 65px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.how-section h2 {
+    font-size: clamp(2.6rem, 3.8vw, 4.5rem);
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.how-section .how-container {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+.how-section .how-container .how-item {
+    width: 100%;
+    border-radius: 12px;
+    background-color: #FFFFFF;
+    padding: 18px 24px;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.how-section .how-container .how-item.active {
+    background-color: #ECE4F3;
+}
+
+.how-section .how-container .how-item .question {
+    width: 100%;
+    padding: 5px 0;
+    display: flex;
+    align-items: center;
+    font-size: clamp(1.6rem, 1.8vw, 2rem);
+    font-weight: 500;
+    gap: 30px;
+}
+
+.how-section .how-container .how-item .question > p,
+.how-section .how-container .how-item .question .step-label {
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-transform: uppercase;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #E636E6;
+}
+
+.how-section .how-container .how-item .question h3 {
+    flex: 1;
+    min-width: 0;
+    margin-right: auto;
+    letter-spacing: 0.7px;
+    font-size: inherit;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.how-section .how-container .how-item .answer {
+    padding: 0 30px 0 85px;
+    width: 100%;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: #333333;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding-top 0.35s ease;
+}
+
+.how-section .how-container .how-item .answer.active {
+    max-height: 300px;
+    padding-top: 12px;
+}
+
+.dropdown {
+    margin-left: auto;
+    flex-shrink: 0;
+    transition: transform 0.4s ease;
+}
+
+.dropdown.active {
+    transform: rotate(-180deg);
+}
+
+/* ==================== NEWSLETTER SECTION ==================== */
 .newsletter {
     padding: 70px 8%;
 }
@@ -417,7 +494,6 @@ header nav .nav-btn a:hover {
     text-align: center;
     padding: 55px 30px;
     border-radius: 22px;
-
     background:
         radial-gradient(
             circle at top left,
@@ -425,20 +501,19 @@ header nav .nav-btn a:hover {
             transparent 50%
         ),
         #201728;
-
     border: 1px solid rgba(237, 53, 232, 0.2);
 }
 
 .newsletter-tag {
     color: #ed35e8;
-    font-size: 12px;
+    font-size: 1.2rem;
     font-weight: 700;
     letter-spacing: 2px;
 }
 
 .newsletter h2 {
     color: white;
-    font-size: 34px;
+    font-size: clamp(2.4rem, 3vw, 3.4rem);
     margin: 18px 0;
 }
 
@@ -448,7 +523,7 @@ header nav .nav-btn a:hover {
 
 .newsletter p {
     color: #aaa;
-    font-size: 15px;
+    font-size: 1.5rem;
     line-height: 1.7;
     max-width: 550px;
     margin: 0 auto 28px;
@@ -460,7 +535,6 @@ header nav .nav-btn a:hover {
     margin: auto;
     padding: 6px;
     gap: 10px;
-
     background: #100e14;
     border: 1px solid #514052;
     border-radius: 50px;
@@ -474,7 +548,7 @@ header nav .nav-btn a:hover {
     border: none;
     outline: none;
     color: white;
-    font-size: 14px;
+    font-size: 1.4rem;
 }
 
 .newsletter-form input::placeholder {
@@ -487,9 +561,9 @@ header nav .nav-btn a:hover {
     border-radius: 50px;
     background: #ed35e8;
     color: white;
+    font-size: 1.4rem;
     font-weight: 600;
     cursor: pointer;
-
     transition: 0.3s ease;
 }
 
@@ -498,54 +572,19 @@ header nav .nav-btn a:hover {
     transform: scale(1.04);
 }
 
-.newsletter-form small {
-    color: #aaa;
-}
-
 .newsletter-content small {
     display: block;
     margin-top: 18px;
     color: #999;
-    font-size: 12px;
+    font-size: 1.2rem;
 }
 
-/* Responsive */
-
-@media (max-width: 600px) {
-    .newsletter {
-        padding: 45px 5%;
-    }
-
-    .newsletter-content {
-        padding: 40px 18px;
-    }
-
-    .newsletter h2 {
-        font-size: 26px;
-    }
-
-    .newsletter-form {
-        flex-direction: column;
-        border-radius: 15px;
-        padding: 10px;
-    }
-
-    .newsletter-form input {
-        padding: 13px;
-    }
-
-    .newsletter-form button {
-        width: 100%;
-    }
-}
-
-
-/* Footer section */
+/* ==================== FOOTER SECTION ==================== */
 .footer {
     background: #100e14;
     color: #fff;
     padding: 60px 8% 20px;
-    border-top: 1px solid rgba(255,255,255,0.08);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .footer-container {
@@ -556,7 +595,7 @@ header nav .nav-btn a:hover {
 }
 
 .footer-brand h2 {
-    font-size: 28px;
+    font-size: 2.8rem;
     color: #ed35e8;
     margin-bottom: 15px;
 }
@@ -568,7 +607,7 @@ header nav .nav-btn a:hover {
 .footer-brand p,
 .footer-links p {
     color: #aaa;
-    font-size: 14px;
+    font-size: 1.4rem;
     line-height: 1.7;
     max-width: 300px;
 }
@@ -580,7 +619,7 @@ header nav .nav-btn a:hover {
 }
 
 .footer-links h3 {
-    font-size: 17px;
+    font-size: 1.7rem;
     margin-bottom: 8px;
 }
 
@@ -588,9 +627,8 @@ header nav .nav-btn a:hover {
 .social-links a {
     color: #aaa;
     text-decoration: none;
-    font-size: 14px;
-    transition: color 0.3s ease,
-                transform 0.3s ease;
+    font-size: 1.4rem;
+    transition: color 0.3s ease, transform 0.3s ease;
 }
 
 .footer-links a:hover,
@@ -607,7 +645,7 @@ header nav .nav-btn a:hover {
 }
 
 .footer-bottom {
-    border-top: 1px solid rgba(255,255,255,0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
     padding-top: 22px;
     display: flex;
     justify-content: space-between;
@@ -617,22 +655,190 @@ header nav .nav-btn a:hover {
 
 .footer-bottom p {
     color: #888;
-    font-size: 13px;
+    font-size: 1.3rem;
 }
 
 .footer-bottom span {
     color: #ed35e8;
 }
 
-/* Responsive Design */
+/* ============================================================
+   RESPONSIVE MEDIA QUERIES (Laptops, Tablets & Mobile Phones)
+   ============================================================ */
 
+/* Tablet & Small Laptop (max-width: 1024px) */
+@media (max-width: 1024px) {
+    .home-section,
+    .toolkit-section,
+    .features-section,
+    .how-section,
+    .newsletter {
+        padding: 55px 5%;
+    }
+
+    .home-section {
+        gap: 30px;
+    }
+
+    .toolkit-section > .img-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .toolkit-section .features-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features-section .features-wrap {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Tablet Portrait (max-width: 850px) */
 @media (max-width: 850px) {
+    .home-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+        min-height: auto;
+        padding-top: 40px;
+    }
+
+    .textbtn-wrap {
+        justify-content: center;
+    }
+
+    .home-section .img-container {
+        max-width: 560px;
+        margin: 0 auto;
+    }
+
     .footer-container {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-@media (max-width: 500px) {
+/* Mobile Navigation & Small Tablets (max-width: 768px) */
+@media (max-width: 768px) {
+    header nav {
+        gap: 15px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    header nav .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: rgba(19, 18, 21, 0.98);
+        border-bottom: 1px solid rgba(255, 71, 255, 0.2);
+        padding: 25px 5%;
+    }
+
+    header nav .nav-links.active {
+        display: block;
+    }
+
+    header nav .nav-links ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    header nav .nav-btn button,
+    header nav .nav-btn a {
+        padding: 8px 16px;
+        font-size: 1.4rem;
+    }
+
+    .how-section .how-container .how-item {
+        padding: 16px 18px;
+    }
+
+    .how-section .how-container .how-item .question {
+        gap: 16px;
+    }
+
+    .how-section .how-container .how-item .answer {
+        padding: 0 10px 0 0;
+    }
+}
+
+/* Mobile Phones (max-width: 600px) */
+@media (max-width: 600px) {
+    .textbtn-wrap {
+        flex-direction: column;
+    }
+
+    .textbtn-wrap a {
+        width: 100%;
+    }
+
+    .toolkit-section > .img-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .toolkit-section .features-container,
+    .features-section .features-wrap {
+        grid-template-columns: 1fr;
+    }
+
+    .features-section .features-wrap .features-item {
+        grid-template-columns: 56px 1fr;
+        padding: 10px 5px;
+    }
+
+    .features-section .features-wrap .features-item .img-container a {
+        width: 56px;
+        height: 56px;
+        font-size: 2rem;
+    }
+
+    .how-section .how-container .how-item {
+        padding: 16px;
+    }
+
+    .how-section .how-container .how-item .question {
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 1.55rem;
+    }
+
+    .how-section .how-container .how-item .question > p,
+    .how-section .how-container .how-item .question .step-label {
+        margin-top: 2px;
+        font-size: 1.3rem;
+    }
+
+    .how-section .how-container .how-item .dropdown {
+        margin-top: 4px;
+    }
+
+    .newsletter {
+        padding: 45px 5%;
+    }
+
+    .newsletter-content {
+        padding: 40px 18px;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+        border-radius: 15px;
+        padding: 10px;
+    }
+
+    .newsletter-form input {
+        padding: 13px;
+    }
+
+    .newsletter-form button {
+        width: 100%;
+    }
+
     .footer {
         padding: 40px 6% 20px;
     }
