@@ -11,7 +11,7 @@
 }
 
 html {
-  font-size: 12px;
+  font-size: 10px;
 }
 
 * {
@@ -120,7 +120,7 @@ button:disabled {
   display: grid;
   grid-template-columns: 340px minmax(0, 1fr);
   gap: 24px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .tools-panel,
@@ -128,11 +128,11 @@ button:disabled {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 16px;
+  height: calc(100vh - 120px);
 }
 
 .tools-panel {
   padding: 22px;
-  max-height: calc(100vh - 120px);
   overflow-y: auto;
   position: sticky;
   top: 96px;
@@ -356,6 +356,8 @@ select:focus {
 .workspace {
   padding: 24px;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .workspace-header {
@@ -378,13 +380,14 @@ select:focus {
 }
 
 .canvas-stage {
-  min-height: 460px;
+  flex: 1;
+  min-height: 0;
   border-radius: 12px;
   overflow: auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 28px;
+  padding: 24px;
   background-color: #24212a;
   background-image:
     linear-gradient(45deg, #302b35 25%, transparent 25%),
@@ -398,7 +401,7 @@ select:focus {
 #editorCanvas {
   display: block;
   max-width: 100%;
-  max-height: 75vh;
+  max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
@@ -488,9 +491,9 @@ select:focus {
   margin-top: 20px;
 }
 
-@media (max-width: 950px) {
+@media (max-width: 1024px) {
   .editor-layout {
-    grid-template-columns: 300px minmax(0, 1fr);
+    grid-template-columns: 290px minmax(0, 1fr);
     padding: 16px;
     gap: 16px;
   }
@@ -498,48 +501,78 @@ select:focus {
   .navbar {
     padding: 0 16px;
   }
-
-  .canvas-stage {
-    min-height: 500px;
-  }
 }
 
-@media (max-width: 700px) {
-  .navbar {
-    height: auto;
-    min-height: 65px;
-    padding: 12px 16px;
-    gap: 10px;
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .nav-actions {
-    width: 100%;
-    flex-wrap: wrap;
-  }
-
+@media (max-width: 860px) {
   .editor-layout {
     grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .tools-panel,
+  .workspace {
+    height: auto;
   }
 
   .tools-panel {
     position: static;
-    max-height: none;
     order: 2;
   }
 
   .workspace {
     order: 1;
-    padding: 16px;
+    padding: 18px;
   }
 
   .canvas-stage {
-    min-height: 330px;
-    padding: 16px;
+    min-height: 360px;
+    padding: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    height: auto;
+    min-height: 64px;
+    padding: 12px 16px;
+    gap: 12px;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .nav-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .top-upload {
+    grid-column: span 2;
+  }
+
+  .primary-btn {
+    grid-column: span 2;
+  }
+
+  .top-upload,
+  .primary-btn,
+  .secondary-btn {
+    padding: 9px 10px;
+    font-size: 1.2rem;
+  }
+
+  .workspace {
+    padding: 14px;
   }
 
   .workspace-header h2 {
     font-size: 1.6rem;
+  }
+
+  .canvas-stage {
+    min-height: 300px;
+    padding: 14px;
   }
 }
