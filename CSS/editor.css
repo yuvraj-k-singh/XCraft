@@ -25,7 +25,6 @@ body {
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
-  overflow: hidden;
 }
 
 button,
