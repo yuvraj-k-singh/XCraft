@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XCraft — Image Editor</title>
+  <link rel="stylesheet" href="../CSS/editor.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="../index.html">XCraft</a>
+    <div class="nav-actions">
+      <label class="top-upload" for="uploadImage">＋ Upload</label>
+      <input id="uploadImage" type="file" accept="image/jpeg,image/png,image/webp">
+      <button id="undoBtn" class="secondary-btn" disabled>↶ Undo</button>
+      <button id="redoBtn" class="secondary-btn" disabled>↷ Redo</button>
+      <button id="resetBtn" class="secondary-btn">Reset</button>
+      <button id="downloadBtn" class="primary-btn">Export Image ↓</button>
+    </div>
+  </nav>
+
+  <main class="editor-layout">
+    <aside class="tools-panel">
+      <div class="panel-heading">
+        <div><h1>Editor tools</h1><p>Make your image yours.</p></div>
+      </div>
+
+      <section class="tool-section">
+        <h2>Adjustments</h2>
+        <div class="control"><label for="brightness">Brightness <output id="brightnessValue">100%</output></label><input id="brightness" type="range" min="0" max="200" value="100"></div>
+        <div class="control"><label for="contrast">Contrast <output id="contrastValue">100%</output></label><input id="contrast" type="range" min="0" max="200" value="100"></div>
+        <div class="control"><label for="saturation">Saturation <output id="saturationValue">100%</output></label><input id="saturation" type="range" min="0" max="200" value="100"></div>
+        <div class="control"><label for="blur">Blur <output id="blurValue">0px</output></label><input id="blur" type="range" min="0" max="12" step=".5" value="0"></div>
+        <div class="control"><label for="hue">Hue <output id="hueValue">0°</output></label><input id="hue" type="range" min="0" max="360" value="0"></div>
+        <div class="control"><label for="temperature">Temperature <output id="temperatureValue">0</output></label><input id="temperature" type="range" min="-100" max="100" value="0"></div>
+      </section>
+
+      <section class="tool-section">
+        <h2>Quick filters</h2>
+        <div class="filter-grid">
+          <button class="filter-btn active" data-filter="normal">Original</button>
+          <button class="filter-btn" data-filter="grayscale">B&W</button>
+          <button class="filter-btn" data-filter="sepia">Sepia</button>
+          <button class="filter-btn" data-filter="vintage">Vintage</button>
+          <button class="filter-btn" data-filter="warm">Warm</button>
+          <button class="filter-btn" data-filter="cool">Cool</button>
+          <button class="filter-btn" data-filter="cinematic">Cinematic</button>
+          <button class="filter-btn" data-filter="fade">Fade</button>
+        </div>
+      </section>
+
+      <section class="tool-section">
+        <h2>Transform</h2>
+        <div class="button-grid">
+          <button id="rotateLeft">↶ Rotate left</button><button id="rotateRight">↷ Rotate right</button>
+          <button id="flipH">↔ Flip horizontal</button><button id="flipV">↕ Flip vertical</button>
+        </div>
+      </section>
+
+      <section class="tool-section">
+        <h2>Crop & resize</h2>
+        <p class="helper">Enter crop values in pixels, measured from the original image.</p>
+        <div class="two-inputs">
+          <label>Left <input id="cropX" type="number" min="0" value="0"></label>
+          <label>Top <input id="cropY" type="number" min="0" value="0"></label>
+          <label>Width <input id="cropW" type="number" min="1" value="0"></label>
+          <label>Height <input id="cropH" type="number" min="1" value="0"></label>
+        </div>
+        <button id="applyCrop" class="wide-btn">Apply crop</button>
+        <div class="two-inputs resize-inputs">
+          <label>Width <input id="resizeW" type="number" min="1" placeholder="Width"></label>
+          <label>Height <input id="resizeH" type="number" min="1" placeholder="Height"></label>
+        </div>
+        <label class="check-line"><input id="keepRatio" type="checkbox" checked> Keep aspect ratio</label>
+        <button id="applyResize" class="wide-btn">Apply resize</button>
+      </section>
+
+      <section class="tool-section">
+        <h2>Text overlay</h2>
+        <input id="overlayText" class="text-input" type="text" maxlength="100" placeholder="Enter text">
+        <div class="two-inputs">
+          <label>Font size <input id="textSize" type="number" min="8" max="300" value="48"></label>
+          <label>Color <input id="textColor" type="color" value="#ffffff"></label>
+        </div>
+        <div class="two-inputs">
+          <label>Position X (%) <input id="textX" type="number" min="0" max="100" value="50"></label>
+          <label>Position Y (%) <input id="textY" type="number" min="0" max="100" value="85"></label>
+        </div>
+        <select id="textFont" class="select-input">
+          <option value="Arial">Arial</option><option value="Georgia">Georgia</option>
+          <option value="Impact">Impact</option><option value="Verdana">Verdana</option>
+          <option value="monospace">Monospace</option>
+        </select>
+        <button id="addText" class="wide-btn">＋ Add text</button>
+      </section>
+
+      <section class="tool-section">
+        <h2>Stickers & frames</h2>
+        <div class="sticker-grid">
+          <button data-sticker="⭐">⭐</button><button data-sticker="❤️">❤️</button>
+          <button data-sticker="✨">✨</button><button data-sticker="🔥">🔥</button>
+          <button data-sticker="🌈">🌈</button><button data-sticker="📸">📸</button>
+        </div>
+        <div class="control"><label for="stickerSize">Sticker size <output id="stickerSizeValue">64px</output></label><input id="stickerSize" type="range" min="20" max="180" value="64"></div>
+        <div class="button-grid">
+          <button id="frameNone" class="selected">No frame</button>
+          <button id="frameWhite">White</button>
+          <button id="frameBlack">Black</button>
+          <button id="framePink">Pink</button>
+        </div>
+      </section>
+
+      <section class="tool-section">
+        <h2>Watermark</h2>
+        <input id="watermarkText" class="text-input" type="text" maxlength="60" placeholder="Your watermark">
+        <div class="control"><label for="watermarkOpacity">Opacity <output id="watermarkOpacityValue">35%</output></label><input id="watermarkOpacity" type="range" min="5" max="100" value="35"></div>
+        <button id="applyWatermark" class="wide-btn">Apply watermark</button>
+      </section>
+
+      <section class="tool-section">
+        <h2>Compare</h2>
+        <button id="compareBtn" class="wide-btn">Hold to view original</button>
+        <p class="helper">Press and hold the button to compare your original image.</p>
+      </section>
+    </aside>
+
+    <section class="workspace">
+      <header class="workspace-header">
+        <div><h2>Your canvas</h2><p id="imageInfo">Upload an image to begin editing</p></div>
+        <span class="workspace-tag">XCRAFT STUDIO</span>
+      </header>
+      <div id="dropZone" class="canvas-stage">
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">▧</div>
+          <h3>Your creative space awaits</h3>
+          <p>Drag an image here, or choose a file to start editing.</p>
+          <label for="uploadImage" class="primary-btn">Choose an image</label>
+          <small>JPG · PNG · WEBP</small>
+        </div>
+        <canvas id="editorCanvas" hidden></canvas>
+      </div>
+      <footer class="workspace-footer">
+        <span id="canvasDimensions">No image loaded</span>
+        <span>Edits stay in your browser</span>
+      </footer>
+    </section>
+  </main>
+
+  <dialog id="exportDialog" class="export-dialog">
+    <form method="dialog" id="exportForm">
+      <h2>Export your image</h2>
+      <label>File format
+        <select id="exportFormat"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select>
+      </label>
+      <label>Quality <output id="qualityValue">92%</output>
+        <input id="exportQuality" type="range" min="10" max="100" value="92">
+      </label>
+      <div class="dialog-actions"><button value="cancel" class="secondary-btn">Cancel</button><button id="confirmExport" value="default" class="primary-btn">Download</button></div>
+    </form>
+  </dialog>
+
+  <script src="../JS/editor.js"></script>
+</body>
+</html>
