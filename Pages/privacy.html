@@ -47,7 +47,7 @@
 
         <article class="legal-container">
             <p class="legal-intro">
-                At <strong>XCraft</strong>, your privacy and creative ownership come first. This Privacy Policy explains how we handle uploaded images, browser session data, and newsletter information when you use our online photo editor and web tools.
+                At <strong>XCraft</strong>, your privacy and creative ownership come first. This Privacy Policy explains how the current XCraft website handles images and information you enter while using its browser-based editor.
             </p>
 
             <section class="legal-section">
@@ -56,8 +56,8 @@
                     Most core editing actions in XCraft—including cropping, filters, adjustments, overlays, and canvas rendering—are processed directly inside your web browser.
                 </p>
                 <ul>
-                    <li><strong>No Permanent Image Storage:</strong> Photos you open for client-side editing remain in your device memory and are cleared when you close or refresh the editor tab.</li>
-                    <li><strong>AI Feature Requests:</strong> If you use cloud-assisted AI tools (such as background removal, upscaling, or generative prompts), image data is transmitted securely over HTTPS solely to generate your requested output and is not sold or used to build public profiles.</li>
+                    <li><strong>Local processing:</strong> The current editor uses the browser's FileReader and Canvas APIs to load and edit images on your device.</li>
+                    <li><strong>No editor upload endpoint:</strong> The current editor code does not send uploaded image files to an XCraft image-processing server. Your image remains in the active browser session unless you choose to export it.</li>
                 </ul>
             </section>
 
@@ -65,15 +65,15 @@
                 <h2><span class="sec-num">02.</span> Information We Collect</h2>
                 <p>We collect only the minimal data required to operate and improve XCraft:</p>
                 <ul>
-                    <li><strong>Newsletter Subscriptions:</strong> If you voluntarily submit your email address in our newsletter form, we store it strictly to send product updates, editing tips, and feature announcements.</li>
-                    <li><strong>Technical &amp; Diagnostic Logs:</strong> Standard anonymized metrics such as browser type, viewport size, and crash diagnostics help us keep the editor fast and responsive across devices.</li>
+                    <li><strong>Newsletter form:</strong> The current newsletter form performs client-side validation only. It is not connected to an email marketing service and does not store or submit your email address.</li>
+                    <li><strong>Technical data:</strong> The current project does not implement its own analytics or diagnostic-log collection. External assets such as fonts and icon libraries may receive standard connection data when your browser loads them.</li>
                 </ul>
             </section>
 
             <section class="legal-section">
                 <h2><span class="sec-num">03.</span> Cookies &amp; Local Storage</h2>
                 <p>
-                    XCraft uses browser <code>localStorage</code> and essential cookies to remember your workspace preferences (such as UI theme settings or recently used canvas presets) without requiring an account. You can clear this data anytime through your browser settings.
+                    The current editor does not use <code>localStorage</code> or set its own cookies to save editing sessions. Browser memory is used while the editor page is open; refreshing or closing the page can discard unsaved work.
                 </p>
             </section>
 
@@ -87,7 +87,7 @@
             <section class="legal-section">
                 <h2><span class="sec-num">05.</span> Your Rights &amp; Contact</h2>
                 <p>
-                    You may unsubscribe from our mailing list at any time or request deletion of your contact information.
+                    Because the current newsletter form is not connected to a mailing-list service, it does not create a subscription. If a mailing service is added in a future version, this policy should be updated to explain its data handling.
                 </p>
                 <div class="legal-callout">
                     Have privacy questions or data requests? Reach out to us at <a href="mailto:yuvrajstudentbussiness@gmail.com">yuvrajstudentbussiness@gmail.com</a>.
@@ -115,9 +115,9 @@
 
             <div class="footer-links">
                 <h3>Quick Links</h3>
-                <a href="index.html">Home</a>
-                <a href="index.html#toolkit-section">Toolkit</a>
-                <a href="index.html#features-section">Features</a>
+                <a href="../index.html">Home</a>
+                <a href="../index.html#toolkit-section">Toolkit</a>
+                <a href="../index.html#features-section">Features</a>
                 <a href="editor.html">Start Editing</a>
             </div>
 
@@ -131,7 +131,7 @@
             <div class="footer-links">
                 <h3>Get in Touch</h3>
                 <p>Have questions or suggestions?</p>
-                <a href="mailto:contact@xcraft.app">Contact Us</a>
+                <a href="mailto:yuvrajstudentbussiness@gmail.com">Contact Us</a>
             </div>
         </div>
 
@@ -141,6 +141,6 @@
         </div>
     </footer>
 
-    <script src="./JS/home.js"></script>
+    <script src="../JS/home.js"></script>
 </body>
 </html>

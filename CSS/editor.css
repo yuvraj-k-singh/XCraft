@@ -576,3 +576,68 @@ select:focus {
     padding: 14px;
   }
 }
+
+/* Accessibility and interaction states */
+:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+}
+
+.canvas-stage.dragging {
+  outline: 2px dashed var(--pink);
+  outline-offset: -8px;
+  background-color: #302336;
+}
+
+.compare-btn.comparing,
+#compareBtn.comparing {
+  background: #57265b;
+  border-color: var(--pink);
+}
+
+.canvas-stage {
+  min-width: 0;
+}
+
+#editorCanvas {
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+@media (max-width: 860px) {
+  .editor-layout {
+    min-height: calc(100vh - 64px);
+  }
+
+  .tools-panel {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .workspace {
+    min-height: 480px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .top-upload,
+  .primary-btn {
+    grid-column: auto;
+  }
+
+  .workspace-footer {
+    flex-direction: column;
+  }
+
+  .workspace-tag {
+    display: none;
+  }
+
+  .two-inputs {
+    gap: 8px;
+  }
+}
