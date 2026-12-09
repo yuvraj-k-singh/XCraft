@@ -1,4 +1,3 @@
-
 const newsletterForm = document.querySelector("#newsletterForm");
 const newsletterMessage = document.querySelector("#newsletterMessage");
 
