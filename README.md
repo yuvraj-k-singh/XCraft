@@ -1,49 +1,119 @@
-# XCraft – Image Editor
+# 🎨 XCraft – Online Image Editor
 
-XCraft is a browser-based image editor built with HTML, CSS and Vanilla JavaScript. It uses the HTML Canvas API to apply edits locally in the browser.
+**XCraft** is a browser-based image editing application built using HTML, CSS, and Vanilla JavaScript. It provides a collection of essential photo editing tools that allow users to upload, customize, transform, and download images through a simple and interactive interface.
 
-## Features
+<img width="1899" height="910" alt="image" src="https://github.com/user-attachments/assets/f957c65f-29c7-4e1d-957d-43cb815e3346" />
 
-### Image handling
-- Upload JPG, PNG and WebP images.
-- Drag and drop an image into the editor.
-- File-size validation (maximum 25 MB).
-- Preview the current image on the editor canvas.
 
-### Adjustments and filters
-- Brightness, contrast and saturation.
-- Blur, hue and temperature adjustments.
-- Quick filters: Original, B&W, Sepia, Vintage, Warm, Cool, Cinematic and Fade.
+The project focuses on exploring JavaScript concepts, DOM manipulation, event handling, the HTML Canvas API, and image processing.
 
-### Transformations
-- Rotate left and right.
-- Flip horizontally and vertically.
-- Crop using pixel coordinates measured from the original image.
-- Resize the output with an optional aspect-ratio lock.
+---
 
-### Creative overlays
-- Add text with a font, size, colour and percentage-based position.
-- Add emoji stickers at the centre of the image.
-- Add white, black or pink frames.
-- Add a text watermark with adjustable opacity.
+## 🚀 Features
 
-### Workflow and export
-- Undo and redo (up to 40 editing states).
-- Press and hold the comparison control to view the original image.
-- Export as PNG, JPEG or WebP with an adjustable quality setting for lossy formats.
+### 📤 Image Upload
+- Upload images directly from your device.
+- Supports JPG, JPEG, PNG, and WebP formats.
+- Drag-and-drop image upload.
+- Live image preview.
 
-## Technologies
+### 🎚️ Image Adjustments
+Customize your images using different adjustment controls:
 
-| Technology | Usage |
+- Brightness
+- Contrast
+- Saturation
+- Blur
+- Hue Rotation
+- Temperature
+
+### 🎨 Quick Filters
+
+Apply predefined filters to your images:
+
+- Original
+- Grayscale (Black & White)
+- Sepia
+- Vintage
+- Warm
+- Cool
+- Cinematic
+- Fade
+
+### 🔄 Image Transformations
+
+- Rotate Left
+- Rotate Right
+- Flip Horizontally
+- Flip Vertically
+
+### ✂️ Crop & Resize
+
+- Crop images using custom pixel coordinates.
+- Resize images using custom width and height.
+- Maintain the original aspect ratio while resizing.
+
+### ✍️ Text Overlay
+
+Add customized text to your images with options such as:
+
+- Custom text content.
+- Adjustable font size.
+- Multiple font families.
+- Custom text color.
+- Custom X and Y positioning.
+
+### ⭐ Stickers & Frames
+
+- Add decorative stickers and emojis.
+- Adjust sticker sizes.
+- Apply different image frames.
+- Available frame styles: White, Black, and Pink.
+
+### 💧 Watermark
+
+- Add custom watermarks to images.
+- Customize watermark opacity.
+- Apply branding to edited images.
+
+### ↩️ Undo & Redo
+
+- Undo previous editing actions.
+- Redo reverted actions.
+- Maintain an editing history.
+
+### 👁️ Before & After Comparison
+
+- Press and hold the comparison button to view the original image.
+- Release to return to the edited version.
+
+### 💾 Export & Download
+
+Download edited images in different formats:
+
+- PNG
+- JPEG
+- WebP
+
+Additional export options include adjustable image quality.
+
+---
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
 |---|---|
-| HTML5 | Page structure and controls |
-| CSS3 | Layout, styling and responsive behaviour |
-| Vanilla JavaScript (ES6+) | Editor logic and DOM interactions |
-| Canvas API | Image rendering and processing |
-| FileReader API | Reading selected local image files |
-| Blob API | Creating downloadable image files |
+| HTML5 | Application structure |
+| CSS3 | Styling, layouts and responsive design |
+| JavaScript (ES6+) | Editing functionality and application logic |
+| HTML Canvas API | Image rendering and processing |
+| FileReader API | Reading uploaded images |
+| Blob API | Generating downloadable images |
+| DOM Manipulation | Interactive editing controls |
 
-## Project structure
+---
+
+## 📂 Project Structure
 
 ```text
 XCraft/
@@ -68,55 +138,116 @@ XCraft/
 └── README.md
 ```
 
-## Run locally
+---
 
-1. Clone the repository:
+## ⚙️ Installation & Setup
 
-   ```bash
-   git clone https://github.com/yuvraj-k-singh/XCraft.git
-   ```
+Follow these steps to run XCraft locally.
 
-2. Open the project folder:
+**1. Clone the repository**
 
-   ```bash
-   cd XCraft
-   ```
+```bash
+git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+```
 
-3. Open `index.html` using VS Code Live Server, or use any local static HTTP server.
-4. Select **Get Started** to open the editor.
+**2. Navigate to the project directory**
 
-No build step or package installation is required. The website loads Google Fonts and Font Awesome from external CDNs, so those assets require an internet connection.
+```bash
+cd XCraft
+```
 
-## Important notes and current limitations
+**3. Open the project in VS Code**
 
-- Image editing is performed in the browser. The current editor does not upload images to an XCraft processing backend.
-- Crop is controlled through numeric pixel inputs; it is not a drag-to-select crop tool.
-- Text positions are entered as percentages of the image dimensions.
-- Stickers are currently added at the centre of the image.
-- The newsletter form validates an email address in the browser only. It is not connected to a mailing-list provider and does not create a subscription.
-- The editor does not currently provide AI background removal, generative image creation, cloud sync, batch editing or account-based storage.
-- Unsaved edits can be lost if the editor page is refreshed or closed. Export your work to keep a copy.
+```bash
+code .
+```
 
-## Pages
+**4. Run the application**
 
-- `index.html` – project landing page.
-- `Pages/editor.html` – image editor.
-- `Pages/terms.html` – terms and conditions.
-- `Pages/privacy.html` – privacy policy.
-- `Pages/disclaimer.html` – project disclaimer.
+- Install the Live Server extension in VS Code.
+- Open `index.html`.
+- Right-click and select **Open with Live Server**.
+- Navigate to the Image Editor and start editing!
 
-## Developer
-
-**Yuvraj Kumar Singh**  
-B.Tech, Computer Science & Engineering
-
-- GitHub: [yuvraj-k-singh](https://github.com/yuvraj-k-singh)
-- Portfolio: [yuvraj-kumar-singh.vercel.app](https://yuvraj-kumar-singh.vercel.app/)
-
-## Feedback
-
-Suggestions and bug reports are welcome through the repository's GitHub Issues section.
+No additional dependencies or package installations are required for the current editor implementation.
 
 ---
 
-Built with ❤️ using HTML, CSS and Vanilla JavaScript.
+## 🖥️ Application Pages
+
+XCraft contains the following pages:
+
+| Page | Description |
+|---|---|
+| Landing Page | Introduces XCraft and its features. |
+| Main Editor | Provides image editing functionality. |
+| Terms & Conditions | Explains the terms of using the application. |
+| Privacy Policy | Describes the application's privacy practices. |
+| Disclaimer | Provides information about the application's limitations and responsibilities. |
+
+---
+
+## 🎯 Learning Objectives
+
+This project was developed to strengthen practical JavaScript skills and explore browser-based image processing.
+
+Key concepts explored during development:
+
+- DOM Manipulation
+- Event Handling
+- Event Listeners
+- FileReader API
+- HTML Canvas API
+- JavaScript Objects and Arrays
+- Array Methods
+- Functions and Modular Code Organization
+- Browser APIs
+- Image Processing
+- Responsive Web Design
+
+---
+
+## 🔮 Future Improvements
+
+Some features that can be introduced in future versions:
+
+- Interactive drag-and-drop crop selection.
+- More advanced image filters and effects.
+- Image background removal.
+- AI-powered image enhancement.
+- More sticker collections and customizable overlays.
+- Image compression and optimization.
+- Mobile-friendly editing experience.
+- More advanced editing history and layer management.
+
+---
+
+## 🔒 Privacy
+
+XCraft processes uploaded images directly in the browser using client-side JavaScript and Canvas APIs.
+
+The current image editor does not require users to upload their images to an external image-processing server.
+
+---
+
+## 👨‍💻 Developer
+
+**Yuvraj Kumar Singh**
+
+B.Tech – Computer Science & Engineering
+
+Interested in Web Development, JavaScript, Data Structures & Algorithms, and Software Development.
+
+- GitHub: [yuvraj-k-singh](https://github.com/yuvraj-k-singh)
+
+---
+
+## ⭐ Support
+
+If you find this project interesting or useful, consider giving the repository a **star ⭐** on GitHub.
+
+Your support and feedback are appreciated!
+
+---
+
+**Built with ❤️ using HTML, CSS & Vanilla JavaScript.**
